@@ -4,8 +4,8 @@ WORKDIR /app
 
 COPY . .
 
-RUN g++ server2.cpp -o server2 -pthread
+RUN g++ server.cpp -o server -pthread
 
 EXPOSE 8080
 
-CMD ["./server2"]
+CMD ["./server"]
