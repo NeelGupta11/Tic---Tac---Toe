@@ -1,0 +1,11 @@
+FROM gcc:latest
+
+WORKDIR /app
+
+COPY . .
+
+RUN g++ server2.cpp -o server2 -pthread
+
+EXPOSE 8080
+
+CMD ["./server2"]

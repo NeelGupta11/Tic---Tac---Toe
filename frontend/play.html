@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic-Tac-Toe</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 30px;
+      background: #eef3ff;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    #status {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    #board {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .cell {
+      width: 100px;
+      height: 100px;
+      background-color: #c7e9ff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      cursor: pointer;
+      user-select: none;
+      transition: 0.2s;
+      font-weight: bold;
+    }
+
+    .cell:hover {
+      background-color: #b3dcff;
+    }
+
+    .cell.disabled {
+      background-color: #dcdcdc !important;
+      cursor: default;
+    }
+
+    #a1 {
+      margin-top: 20px;
+      font-size: 22px;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tic-Tac-Toe</h1>
+  <p id="a2"></p>
+  <div id="status">Connecting...</div>
+  <div id="board"></div>
+  <p id="a1">Status...</p>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Game Mode</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      text-align: center; 
+      padding-top: 50px; 
+    }
+    button { 
+      font-size: 20px; 
+      margin: 10px; 
+      padding: 10px 20px; 
+      cursor: pointer; 
+    }
+    #joinDiv { 
+      display: none; 
+      margin-top: 20px; 
+    }
+    input { 
+      font-size: 18px; 
+      padding: 5px; 
+      width: 150px; 
+    }
+  </style>
+</head>
+<body>
+  <h1>Select Game Mode</h1>
+
+  <button id="random">Random Join</button>
+  <button id="create">Create Room</button>
+  <button id="join">Join Custom Room</button>
+
+  <div id="joinDiv">
+    <input type="text" id="roomID" placeholder="Enter Room ID">
+    <button id="joinRoom">Join Room</button>
+  </div>
+
+  <script>
+    const randomBtn = document.getElementById("random");
+    const createBtn = document.getElementById("create");
+    const joinBtn = document.getElementById("join");
+    const joinDiv = document.getElementById("joinDiv");
+    const joinRoomBtn = document.getElementById("joinRoom");
+    const roomInput = document.getElementById("roomID");
+
+    // Random join → mode=1
+    randomBtn.addEventListener("click", () => {
+        window.location.href = `play.html?mode=1`;
+    });
+
+    // Create room → mode=2
+    createBtn.addEventListener("click", () => {
+        window.location.href = `play.html?mode=2`;
+    });
+
+    // Show join input → mode=3
+    joinBtn.addEventListener("click", () => {
+        joinDiv.style.display = "block";
+    });
+
+    // Join custom room → mode=3&roomID=...
+    joinRoomBtn.addEventListener("click", () => {
+        const roomID = roomInput.value.trim();
+        if(roomID) {
+            window.location.href = `play.html?mode=3&roomID=${roomID}`;
+        } else {
+            alert("Please enter a room ID!");
+        }
+    });
+  </script>
+</body>
+</html>

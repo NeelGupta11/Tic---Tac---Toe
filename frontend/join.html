@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Join Room</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding-top: 80px; background: #f4f8ff; }
+    h1 { font-size: 28px; margin-bottom: 20px; color: #333; }
+    input { width: 200px; padding: 12px; font-size: 18px; border-radius: 8px; border: 2px solid #007bff; outline: none; margin-bottom: 20px; }
+    input:focus { border-color: #005fcc; }
+    button { padding: 12px 20px; font-size: 18px; border-radius: 10px; border: none; background: #28a745; color: white; cursor: pointer; transition: 0.2s; box-shadow: 0 3px 8px rgba(0,0,0,0.2); }
+    button:hover { background: #1f8b38; transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+
+<h1>Enter Room ID</h1>
+<input id="roomInput" placeholder="Room ID"><br>
+<button onclick="go()">Join Room</button>
+
+<script>
+function go() {
+    const id = document.getElementById("roomInput").value.trim();
+    if(!id) { alert("Please enter room ID"); return; }
+    // mode=3 for join
+    window.location.href = `play.html?mode=3&roomID=${encodeURIComponent(id)}`;
+}
+</script>
+
+</body>
+</html>
